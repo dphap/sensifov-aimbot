@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Pham Duc Phap</title>
+
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Arial}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:url('bg.jpg') center/cover no-repeat fixed;
+}
+
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.55);
+    padding-bottom:40px;
+}
+
+.box{
+    width:90%;
+    margin:20px auto;
+    background:rgba(40,40,40,0.88);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 22px #00ffff;
+    color:white;
+    text-align:center;
+}
+
+.avatar{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:4px solid #00ffff;
+    object-fit:cover;
+    margin:auto;
+}
+
+.name{
+    font-size:22px;
+    margin-top:12px;
+}
+
+.btns{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.btn{
+    padding:12px 22px;
+    border-radius:25px;
+    background:#111;
+    color:white;
+    border:none;
+    font-size:15px;
+}
+
+.btn.active{
+    background:#8a2be2;
+}
+
+.range-box{
+    margin-top:15px;
+}
+
+input[type=range]{
+    width:80%;
+    accent-color:#00ffff;
+}
+
+.info{
+    margin-top:15px;
+    text-align:left;
+    line-height:1.6;
+    font-size:15px;
+}
+
+.footer{
+    text-align:center;
+    margin:25px 0;
+}
+
+.footer img{
+    width:70px;
+    height:70px;
+    border-radius:16px;
+    box-shadow:0 0 15px #00ffff;
+}
+
+/* ===== POPUP ===== */
+.popup-bg{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+.popup{
+    background:#fff;
+    color:#000;
+    padding:20px;
+    border-radius:16px;
+    width:260px;
+    text-align:center;
+}
+.popup button{
+    margin-top:12px;
+    padding:8px 20px;
+    border:none;
+    border-radius:20px;
+    background:#007aff;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<!-- BOX 1 -->
+<div class="box">
+    <img src="icon_top.png" class="avatar">
+    <div class="name">Pham Duc Phap 🐳</div>
+</div>
+
+<!-- BOX 2 -->
+<div class="box">
+    <div class="btns">
+        <button id="onBtn" class="btn" onclick="smoothOn()">● Smooth on</button>
+        <button id="offBtn" class="btn active" onclick="smoothOff()">● Smooth shutdown</button>
+    </div>
+
+    <div class="range-box">
+        <div>Sensifov: <span id="val">100</span>%</div>
+        <input type="range" min="0" max="100" value="100"
+               oninput="val.innerText=this.value">
+    </div>
+</div>
+
+<!-- BOX 3 -->
+<div class="box info">
+👋 Xin chào! Tôi là <b>Pham Duc Phap</b>.<br>
+💡 Demo WebClip tối ưu cảm giác mượt khi chơi Free Fire.<br>
+📩 Muốn ib mua hàng hãy click logo dưới đây ⬇️
+</div>
+
+<!-- LOGO DƯỚI -->
+<div class="footer">
+  <a href="https://fb.com/ducphapioscheat">
+    <img src="icon_bot.png">
+  </a>
+</div>
+
+</div>
+
+<!-- POPUP ON -->
+<div class="popup-bg" id="onBox">
+  <div class="popup">
+    ✅ Đã bật chế độ Smooth
+    <button onclick="closePop()">Đóng</button>
+  </div>
+</div>
+
+<!-- POPUP OFF -->
+<div class="popup-bg" id="offBox">
+  <div class="popup">
+    ❌ Đã tắt chế độ Smooth
+    <button onclick="closePop()">Đóng</button>
+  </div>
+</div>
+
+<script>
+/* ===== FREE FIRE WEBCLIP OPTIMIZE ===== */
+function ffRenderBoost(){
+    document.body.style.webkitTransform="translateZ(0)";
+    document.body.style.transform="translateZ(0)";
+    document.body.style.willChange="transform";
+}
+function ffTouchBoost(){
+    document.addEventListener("touchstart",()=>{}, {passive:true});
+    document.addEventListener("touchmove",()=>{}, {passive:true});
+}
+function ffMemoryClean(){
+    let a=[];
+    for(let i=0;i<300;i++) a.push(new Array(500).fill(0));
+    a=null;
+}
+
+function smoothOn(){
+    onBtn.classList.add("active");
+    offBtn.classList.remove("active");
+    onBox.style.display="flex";
+    try{ffRenderBoost()}catch(e){}
+    try{ffTouchBoost()}catch(e){}
+    try{ffMemoryClean()}catch(e){}
+}
+
+function smoothOff(){
+    offBtn.classList.add("active");
+    onBtn.classList.remove("active");
+    offBox.style.display="flex";
+}
+
+function closePop(){
+    onBox.style.display="none";
+    offBox.style.display="none";
+}
+</script>
+
+</body>
+</html>
